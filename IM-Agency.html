@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I&M Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --cobalt: #1a4fd6;
+    --cobalt-light: #2d63f0;
+    --white: #ffffff;
+    --navy-80: rgba(10,22,40,0.85);
+    --cobalt-10: rgba(26,79,214,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.4rem 6%;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(10,22,40,0.7);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem; font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--white);
+  }
+  .logo span { color: var(--cobalt-light); }
+
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    font-size: 0.88rem; font-weight: 400; letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    background: var(--cobalt); color: var(--white);
+    padding: 0.55rem 1.4rem; border-radius: 2px;
+    text-decoration: none; font-size: 0.82rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.25s;
+  }
+  .nav-cta:hover { background: var(--cobalt-light); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 0 6%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 70% 50%, rgba(26,79,214,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(26,79,214,0.08) 0%, transparent 60%);
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content { position: relative; max-width: 680px; }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--cobalt-light);
+    border: 1px solid rgba(26,79,214,0.4);
+    padding: 0.35rem 0.9rem; border-radius: 2px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 300; line-height: 1.08;
+    margin-bottom: 1.6rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  h1 em { font-style: normal; color: var(--cobalt-light); }
+
+  .hero-sub {
+    font-size: 1rem; line-height: 1.75;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px; margin-bottom: 2.8rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.8s 0.45s ease both; }
+
+  .btn-primary {
+    background: var(--cobalt); color: var(--white);
+    padding: 0.85rem 2.2rem; text-decoration: none;
+    font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: 2px; transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--cobalt-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.25); color: var(--white);
+    padding: 0.85rem 2.2rem; text-decoration: none;
+    font-size: 0.88rem; letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: 2px; transition: border-color 0.25s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--white); transform: translateY(-2px); }
+
+  .hero-floating {
+    position: absolute; right: 6%; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 1.2rem;
+    animation: fadeLeft 1s 0.6s ease both;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 1.4rem 2rem; border-radius: 4px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    min-width: 160px;
+  }
+  .stat-card .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 600; color: var(--cobalt-light);
+    line-height: 1;
+  }
+  .stat-card .label {
+    font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.45); margin-top: 0.4rem;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 7rem 6%; }
+
+  .section-tag {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cobalt-light); margin-bottom: 0.9rem;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300; line-height: 1.15;
+    margin-bottom: 1.2rem;
+  }
+
+  .section-sub {
+    font-size: 0.95rem; line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+    max-width: 500px;
+  }
+
+  .divider {
+    width: 40px; height: 2px;
+    background: var(--cobalt); margin: 1.4rem 0;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: rgba(255,255,255,0.015); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5px;
+    margin-top: 4rem;
+    border: 1.5px solid rgba(255,255,255,0.07);
+  }
+
+  .service-card {
+    padding: 2.8rem 2.2rem;
+    background: var(--navy);
+    border: 1.5px solid rgba(255,255,255,0.07);
+    transition: background 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--cobalt);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: rgba(26,79,214,0.06); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    background: var(--cobalt-10);
+    border: 1px solid rgba(26,79,214,0.3);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.6rem;
+    font-size: 1.2rem;
+  }
+
+  .service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; margin-bottom: 0.8rem;
+  }
+
+  .service-card p {
+    font-size: 0.88rem; line-height: 1.75;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    max-height: 520px;
+  }
+
+  .about-box {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,79,214,0.15), rgba(26,79,214,0.03));
+    border: 1px solid rgba(26,79,214,0.25);
+    border-radius: 4px;
+  }
+
+  .about-box-inner {
+    position: absolute;
+    top: 2rem; left: 2rem; right: -2rem; bottom: -2rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem;
+  }
+
+  .about-initial {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 7rem; font-weight: 300;
+    color: rgba(26,79,214,0.3); line-height: 1;
+  }
+
+  .about-text p {
+    font-size: 0.95rem; line-height: 1.85;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 1rem;
+  }
+
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2rem;
+  }
+
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+  }
+  .feature-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--cobalt-light); margin-top: 0.45rem; flex-shrink: 0;
+  }
+  .feature-item span { font-size: 0.85rem; color: rgba(255,255,255,0.6); }
+
+  /* ── PORTFOLIO ── */
+  #portfolio { background: rgba(255,255,255,0.015); }
+
+  .portfolio-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 1.5px;
+  }
+
+  .port-item {
+    position: relative; overflow: hidden;
+    aspect-ratio: 4/3;
+    background: rgba(26,79,214,0.08);
+    border: 1px solid rgba(255,255,255,0.05);
+    cursor: pointer;
+  }
+
+  .port-item.large { grid-column: span 2; aspect-ratio: 16/9; }
+
+  .port-inner {
+    position: absolute; inset: 0;
+    display: flex; align-items: flex-end;
+    padding: 1.8rem;
+    background: linear-gradient(to top, rgba(10,22,40,0.9) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.35s;
+  }
+  .port-item:hover .port-inner { opacity: 1; }
+  .port-item:hover .port-bg { transform: scale(1.04); }
+
+  .port-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.5s ease;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .port-icon { font-size: 2.5rem; opacity: 0.15; }
+
+  .port-label { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  .port-name { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; }
+
+  /* ── CONTACT ── */
+  #contact {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+
+  .contact-info h2 { margin-bottom: 1rem; }
+
+  .contact-detail {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.4rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 4px;
+    transition: border-color 0.25s;
+  }
+  .contact-detail:hover { border-color: rgba(26,79,214,0.4); }
+  .contact-detail-icon {
+    width: 38px; height: 38px;
+    background: var(--cobalt-10); border: 1px solid rgba(26,79,214,0.25);
+    border-radius: 2px; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-detail-text .label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 0.2rem; }
+  .contact-detail-text .val { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+
+  /* form */
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px; padding: 0.75rem 1rem;
+    color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.25s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--cobalt); }
+
+  .form-group textarea { height: 120px; resize: none; }
+
+  .form-group select option { background: var(--navy); }
+
+  .btn-submit {
+    background: var(--cobalt); color: var(--white);
+    border: none; padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    border-radius: 2px; cursor: pointer;
+    transition: background 0.25s, transform 0.2s;
+    align-self: flex-start;
+  }
+  .btn-submit:hover { background: var(--cobalt-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 6%;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600; color: rgba(255,255,255,0.5);
+  }
+  .footer-logo span { color: var(--cobalt-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeLeft {
+    from { opacity: 0; transform: translate(40px, -50%); }
+    to   { opacity: 1; transform: translate(0, -50%); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px) {
+    #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+    .about-visual { display: none; }
+    .hero-floating { display: none; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .port-item.large { grid-column: span 2; }
+    .nav-links { display: none; }
+  }
+  @media(max-width: 600px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .port-item.large { grid-column: span 1; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">I<span>&</span>M</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#portfolio">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Started</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Creative Digital Agency</div>
+    <h1>We Build Brands That <em>Stand Out</em></h1>
+    <p class="hero-sub">From stunning graphic design to viral reels and full Instagram management — we handle your digital presence so you can focus on what you do best.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+  </div>
+
+  <div class="hero-floating">
+    <div class="stat-card">
+      <div class="num">4+</div>
+      <div class="label">Core Services</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">100%</div>
+      <div class="label">Client Focus</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">∞</div>
+      <div class="label">Creativity</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <p class="section-tag">What We Do</p>
+    <h2 class="section-title">Services Built for <em style="font-style:normal;color:var(--cobalt-light)">Growth</em></h2>
+    <div class="divider"></div>
+    <p class="section-sub">Every service we offer is crafted to elevate your brand's digital presence and drive real results.</p>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Graphic Designing</h3>
+      <p>Logos, brand identities, social media graphics, and visual assets that communicate your brand story with clarity and impact.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎬</div>
+      <h3>Video Editing</h3>
+      <p>Professional video editing with smooth transitions, color grading, and storytelling that keeps audiences engaged from start to finish.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📱</div>
+      <h3>Reels Editing</h3>
+      <p>Short-form content crafted for virality — punchy cuts, trending audio, and dynamic motion that stops the scroll every time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>IG Page Management</h3>
+      <p>Full-cycle Instagram management: content strategy, scheduling, community engagement, and analytics to grow your audience organically.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-box"></div>
+    <div class="about-box-inner">
+      <div class="about-initial">I&M</div>
+      <p style="font-size:0.75rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.3)">Agency</p>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-tag">About Us</p>
+    <h2 class="section-title">Experienced & Skilled <em style="font-style:normal;color:var(--cobalt-light)">Team</em></h2>
+    <div class="divider"></div>
+    <p>At I&M Agency, we're a team of passionate creatives dedicated to transforming brands in the digital space. We combine strategic thinking with artistic execution to deliver work that truly resonates.</p>
+    <p>We believe every brand has a unique story — our job is to tell it beautifully, consistently, and effectively across every digital touchpoint.</p>
+    <div class="about-features">
+      <div class="feature-item"><div class="feature-dot"></div><span>Creative Excellence</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span>On-Time Delivery</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span>Data-Driven Results</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span>Client-First Approach</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span>Trend-Aware Strategy</span></div>
+      <div class="feature-item"><div class="feature-dot"></div><span>Full Transparency</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header reveal">
+    <div>
+      <p class="section-tag">Our Work</p>
+      <h2 class="section-title">Creative <em style="font-style:normal;color:var(--cobalt-light)">Portfolio</em></h2>
+    </div>
+    <p style="font-size:0.85rem;color:rgba(255,255,255,0.4);max-width:280px;text-align:right">A glimpse into the work we've created for brands across industries.</p>
+  </div>
+
+  <div class="portfolio-grid reveal">
+    <div class="port-item large">
+      <div class="port-bg" style="background:linear-gradient(135deg,rgba(26,79,214,0.2),rgba(10,22,40,0.8))">
+        <div class="port-icon">🎬</div>
+      </div>
+      <div class="port-inner">
+        <div>
+          <div class="port-label">Video Editing</div>
+          <div class="port-name">Brand Campaign Reel</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,rgba(45,99,240,0.3),rgba(10,22,40,0.8))">
+        <div class="port-icon">🎨</div>
+      </div>
+      <div class="port-inner">
+        <div>
+          <div class="port-label">Graphic Design</div>
+          <div class="port-name">Brand Identity Kit</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,rgba(10,22,40,0.6),rgba(26,79,214,0.25))">
+        <div class="port-icon">📱</div>
+      </div>
+      <div class="port-inner">
+        <div>
+          <div class="port-label">Reels Editing</div>
+          <div class="port-name">Viral Fashion Reel</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,rgba(26,79,214,0.15),rgba(10,22,40,0.9))">
+        <div class="port-icon">📊</div>
+      </div>
+      <div class="port-inner">
+        <div>
+          <div class="port-label">IG Management</div>
+          <div class="port-name">Restaurant Brand Growth</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,rgba(45,99,240,0.2),rgba(10,22,40,0.8))">
+        <div class="port-icon">🎨</div>
+      </div>
+      <div class="port-inner">
+        <div>
+          <div class="port-label">Graphic Design</div>
+          <div class="port-name">Social Media Pack</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-bg" style="background:linear-gradient(135deg,rgba(10,22,40,0.7),rgba(26,79,214,0.3))">
+        <div class="port-icon">🎬</div>
+      </div>
+      <div class="port-inner">
+        <div>
+          <div class="port-label">Video Editing</div>
+          <div class="port-name">Product Launch Video</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <p class="section-tag">Get In Touch</p>
+    <h2 class="section-title">Let's Work <em style="font-style:normal;color:var(--cobalt-light)">Together</em></h2>
+    <div class="divider"></div>
+    <p style="font-size:0.92rem;line-height:1.8;color:rgba(255,255,255,0.5);margin-bottom:2rem;">
+      Ready to elevate your brand? Reach out to us — we'd love to hear about your project and how we can help.
+    </p>
+
+    <div class="contact-detail">
+      <div class="contact-detail-icon">✉️</div>
+      <div class="contact-detail-text">
+        <div class="label">Email</div>
+        <div class="val">I&Magency@gmail.com</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-icon">📞</div>
+      <div class="contact-detail-text">
+        <div class="label">Phone / WhatsApp</div>
+        <div class="val">+91 9479902887</div>
+      </div>
+    </div>
+    <div class="contact-detail">
+      <div class="contact-detail-icon">📍</div>
+      <div class="contact-detail-text">
+        <div class="label">Available</div>
+        <div class="val">Worldwide · Remote</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Service Interested In</label>
+        <select>
+          <option value="">Select a service…</option>
+          <option>Graphic Designing</option>
+          <option>Video Editing</option>
+          <option>Reels Editing</option>
+          <option>IG Page Management</option>
+          <option>All Services (Bundle)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea placeholder="Tell us about your project…"></textarea>
+      </div>
+      <button class="btn-submit" onclick="handleSubmit(event)">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">I<span>&</span>M Agency</div>
+  <p>© 2025 I&M Agency · All rights reserved</p>
+  <p>Crafted with ♥ for ambitious brands</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Form
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#0d9e6e';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3000);
+  }
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60 ? 'rgba(10,22,40,0.95)' : 'rgba(10,22,40,0.7)';
+  });
+</script>
+</body>
+</html>
